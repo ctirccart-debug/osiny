@@ -119,8 +119,15 @@ export async function POST(
         },
       });
 
+      if (!user.email) {
+        return fail(
+          "Email required for OTP",
+          400,
+        );
+      }
+
       await sendMail(
-        user.email!,
+        user.email,
         "Admin Login OTP",
         `Your OTP is: ${otp}`,
       );
