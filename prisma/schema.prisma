@@ -1,0 +1,105 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String           @id @default(cuid())
+  loginId              String           @unique
+  passwordHash         String
+  role                 Role             @default(USER)
+  subscriptionType     SubscriptionType @default(CREDIT)
+  creditsRemaining     Int              @default(0)
+  subscriptionStartsAt DateTime?
+  subscriptionEndsAt   DateTime?
+  subscriptionDays     Int?
+  monthlyPlanMonths    Int?
+  status               UserStatus       @default(ACTIVE)
+  telegramId           String?
+  telegramUsername     String?
+  telegramVerified     Boolean          @default(false)
+  telegramLinkCode     String?
+  telegramLinkedAt     DateTime?
+  telegramPendingCode  String?
+  telegramPendingAttempts Int          @default(0)
+  telegramOtp          String?
+  telegramOtpExpiresAt DateTime?
+  email                String?
+  emailOtp             String?
+  emailOtpExpiresAt    DateTime?
+  emailOtpAttempts     Int              @default(0)
+  twoStepEnabled       Boolean          @default(false)
+  pendingPasswordHash  String?
+  pendingEmail         String?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+  logs                 SearchLog[]
+}
+
+model SearchLog {
+  id           String    @id @default(cuid())
+  userId       String
+  query        String
+  queryType    QueryType
+  success      Boolean
+  responseTime Int
+  providerStatus String
+  normalizedType String?
+  cooldownApplied Boolean @default(false)
+  creditsConsumed Int @default(0)
+  ipAddress String?
+  searchedAt   DateTime  @default(now())
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Settings {
+  id              String  @id @default(cuid())
+  defaultThrottle Int     @default(10)
+  maintenanceMode Boolean @default(false)
+  globalCooldownSeconds Int @default(10)
+  maxSearchesPerMinute Int @default(30)
+  maxFailedSearchesPerMinute Int @default(10)
+}
+
+model MappingPreset {
+  id          String   @id @default(cuid())
+  name        String
+  queryType   QueryType
+  demoQuery   String
+  mappingJson Json
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum SubscriptionType {
+  CREDIT
+  MONTHLY
+  CUSTOM_DAYS
+  LIFETIME
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum QueryType {
+  MOBILE
+  RATION
+  UNKNOWN
+}

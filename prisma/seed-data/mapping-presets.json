@@ -1,0 +1,21 @@
+[
+  {
+    "id": "cmows0o7s0008v8zos5i7ay4u",
+    "name": "Mobile Mapping",
+    "queryType": "MOBILE",
+    "demoQuery": "",
+    "mappingJson": {
+      "nameField": "name",
+      "phoneField": "phone",
+      "altPhoneField": "alt_phone",
+      "addressField": "address",
+      "operatorField": "operator",
+      "fatherNameField": "father_name",
+      "idField": "id",
+      "emailField": ""
+    },
+    "isActive": true,
+    "createdAt": "2026-05-08T10:32:44.440Z",
+    "updatedAt": "2026-05-08T11:06:22.491Z"
+  }
+]

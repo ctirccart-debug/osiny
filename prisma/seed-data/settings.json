@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cmov5lym90000v8m06llukxnn",
+    "defaultThrottle": 10,
+    "maintenanceMode": false,
+    "globalCooldownSeconds": 10,
+    "maxSearchesPerMinute": 30,
+    "maxFailedSearchesPerMinute": 10
+  },
+  {
+    "id": "cmov5lymg0001v8m06qduuyx4",
+    "defaultThrottle": 10,
+    "maintenanceMode": false,
+    "globalCooldownSeconds": 10,
+    "maxSearchesPerMinute": 30,
+    "maxFailedSearchesPerMinute": 10
+  },
+  {
+    "id": "cmov5lymg0002v8m07zq7vhtg",
+    "defaultThrottle": 10,
+    "maintenanceMode": false,
+    "globalCooldownSeconds": 10,
+    "maxSearchesPerMinute": 30,
+    "maxFailedSearchesPerMinute": 10
+  },
+  {
+    "id": "cmov5lymh0003v8m06bvzsncr",
+    "defaultThrottle": 10,
+    "maintenanceMode": false,
+    "globalCooldownSeconds": 10,
+    "maxSearchesPerMinute": 30,
+    "maxFailedSearchesPerMinute": 10
+  },
+  {
+    "id": "cmov5lymh0004v8m0f7je02jo",
+    "defaultThrottle": 10,
+    "maintenanceMode": false,
+    "globalCooldownSeconds": 10,
+    "maxSearchesPerMinute": 30,
+    "maxFailedSearchesPerMinute": 10
+  },
+  {
+    "id": "cmov5lymk0005v8m0qn7fbsro",
+    "defaultThrottle": 10,
+    "maintenanceMode": false,
+    "globalCooldownSeconds": 10,
+    "maxSearchesPerMinute": 30,
+    "maxFailedSearchesPerMinute": 10
+  }
+]
